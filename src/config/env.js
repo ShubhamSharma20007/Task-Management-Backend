@@ -15,7 +15,7 @@ const result = dotenv.config({
   path: path.resolve(process.cwd(), envFile),
 });
 
-if (result.error) {
-  console.error(`Failed to load ${envFile}`);
-  process.exit(1);
-}
+// if (result.error) {
+//   console.error(`Failed to load ${envFile}`);
+//   process.exit(1);
+// }
