@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 const compression = require('compression');
 const errorHandler = require('./middleware/error.middleware');
 const router = require('./routes');
+const prettyMilliseconds = require('pretty-ms').default
 
 const morganMiddleware = require('./config/logger');
 const app = express();
@@ -37,6 +38,16 @@ const limiter = rateLimit({
     message: 'You have exceeded your request limit. Please try again after 15 minutes.',
   },
 });
+
+
+app.get('/health', (req, res) => {
+  return res.status(200).json({
+    status: 'UP',
+    uptime: prettyMilliseconds(process.uptime() * 1000),
+    timestamp: Date.now(),
+  });
+});
+
 app.use('/api', limiter);
 app.use('/api/v1', router);
 
